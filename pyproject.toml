@@ -6,8 +6,17 @@ authors = [
     {name = "ph delville",email = "phdelville33@gmail.com"}
 ]
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.15"
 dependencies = [
+    "transformers (>=4.57.1,<5.0.0)",
+    "torch (>=2.9.0,<3.0.0)",
+    "accelerate (>=1.10.1,<2.0.0)",
+    "pydantic (>=2.12.2,<3.0.0)",
+    "pydantic-ai (>=1.1.0,<2.0.0)",
+    "jupyter (>=1.1.1,<2.0.0)",
+    "huggingface-hub (>=0.35.3,<0.36.0)",
+    "sentencepiece (>=0.2.1,<0.3.0)",
+    "ollama (>=0.6.0,<0.7.0)"
 ]
 
 [tool.poetry]
@@ -16,3 +25,8 @@ packages = [{include = "mistral_pydantic", from = "src"}]
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "huggingface-hub (>=0.35.3,<0.36.0)"
+]
